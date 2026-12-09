@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous Probability Distributions — Industry Applications</title>
+<style>
+:root{--blue:#4357d5;--navy:#182344;--bg:#f4f6fb;--muted:#65718a;--line:#e3e8f1}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 Arial,sans-serif;background:var(--bg);color:#19233a}
+header{background:var(--navy);color:white;padding:22px max(20px,5vw)}header h1{margin:0;font-size:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}nav button,.btn{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:bold;background:#e9edff;color:#293b9c}nav button.active,.btn{background:var(--blue);color:white}
+main{max-width:1150px;margin:28px auto;padding:0 18px}.page{display:none}.page.active{display:block}
+.hero,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:16px;box-shadow:0 5px 18px #1823440b}
+.hero{background:linear-gradient(120deg,#202d59,#4a60df);color:white;padding:35px}.hero p{color:#e3e8ff;max-width:700px}
+h2{margin:0 0 10px}h3{margin:0 0 12px}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.layout{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(300px,1.4fr);gap:16px}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 5px}input{width:100%;padding:10px;border:1px solid #ccd4e2;border-radius:8px;font-size:15px}
+.result{padding:12px;background:#f5f7fc;border:1px solid var(--line);border-radius:9px;margin:8px 0}.result b{font-size:20px;display:block}
+canvas{width:100%;height:260px;border:1px solid var(--line);border-radius:10px}
+.note{padding:13px;background:#eef8f3;border-left:4px solid #15966a;border-radius:7px;margin-top:12px}
+.formula{font-family:Georgia,serif;text-align:center;background:#f6f7fb;padding:12px;border-radius:8px;margin-top:12px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.hero{padding:24px}}
+</style>
+</head>
+<body>
+<header><h1>∫ Probability Lab: Continuous Distributions</h1><div>Industry Applications · Interactive learning application</div>
+<nav><button class="active" onclick="show('home',this)">Home</button><button onclick="show('normal',this)">Normal Distribution</button><button onclick="show('exp',this)">Exponential Distribution</button><button onclick="show('clt',this)">Central Limit Theorem</button></nav></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><h1>Continuous Probability Distributions</h1><p>Explore how probability models help industries understand manufacturing quality, cloud request arrivals, and warehouse processing times. Change values and see calculations update instantly.</p><button class="btn" onclick="show('normal',document.querySelectorAll('nav button')[1])">Start learning →</button></div>
+<div class="cards">
+<div class="card"><h3>📏 Normal Distribution</h3><p>Manufacturing Quality Control: estimate the proportion of shafts within specification limits.</p><button class="btn" onclick="show('normal',document.querySelectorAll('nav button')[1])">Open module</button></div>
+<div class="card"><h3>☁️ Exponential Distribution</h3><p>Cloud Request Inter-arrival Time: model waiting time between requests.</p><button class="btn" onclick="show('exp',document.querySelectorAll('nav button')[2])">Open module</button></div>
+<div class="card"><h3>📦 Central Limit Theorem</h3><p>Warehouse Processing Time: explore the distribution of sample averages.</p><button class="btn" onclick="show('clt',document.querySelectorAll('nav button')[3])">Open module</button></div>
+</div></section>
+<section id="normal" class="page"><h2>Normal Distribution — Manufacturing Quality Control</h2><p class="muted">Assume shaft diameter is normally distributed. Change the mean, standard deviation and tolerance limits.</p>
+<div class="layout"><div class="card"><h3>Inputs</h3><label>Mean diameter μ (mm)</label><input id="mu" type="number" value="10" step=".01"><label>Standard deviation σ (mm)</label><input id="sig" type="number" value=".05" step=".01" min=".0001"><label>Lower specification limit (mm)</label><input id="lo" type="number" value="9.9" step=".01"><label>Upper specification limit (mm)</label><input id="hi" type="number" value="10.1" step=".01"><div class="formula">P(a ≤ X ≤ b) = Φ((b−μ)/σ) − Φ((a−μ)/σ)</div></div>
+<div class="card"><h3>Results</h3><div class="result">Within specification<b id="inside">—</b></div><div class="result">Expected defective percentage<b id="defect">—</b></div><div class="result">Below lower limit<b id="below">—</b></div><div class="result">Above upper limit<b id="above">—</b></div><canvas id="normalChart" width="850" height="280"></canvas><div class="note" id="nmsg"></div></div></div></section>
+<section id="exp" class="page"><h2>Exponential Distribution — Cloud Request Inter-arrival Time</h2><p class="muted">Model the time between requests using a constant arrival-rate assumption.</p>
+<div class="layout"><div class="card"><h3>Inputs</h3><label>Arrival rate λ (requests per minute)</label><input id="lambda" type="number" value="12" min=".0001" step=".5"><label>Time threshold t (seconds)</label><input id="time" type="number" value="5" min="0" step=".5"><div class="formula">P(T ≤ t) = 1 − e<sup>−λt</sup></div><p class="muted">The rate is converted to requests per second for the calculations.</p></div>
+<div class="card"><h3>Results</h3><div class="result">Mean inter-arrival time<b id="emean">—</b></div><div class="result">Probability request arrives within t<b id="eless">—</b></div><div class="result">Probability waiting longer than t<b id="emore">—</b></div><canvas id="expChart" width="850" height="280"></canvas><div class="note" id="emsg"></div></div></div></section>
+<section id="clt" class="page"><h2>Central Limit Theorem — Warehouse Processing Time</h2><p class="muted">Explore how the distribution of sample means narrows as sample size increases.</p>
+<div class="layout"><div class="card"><h3>Population parameters</h3><label>Population mean μ (minutes)</label><input id="cmu" type="number" value="18" step=".5"><label>Population standard deviation σ (minutes)</label><input id="csig" type="number" value="6" min=".0001" step=".5"><label>Sample size n</label><input id="n" type="number" value="25" min="1" max="500" step="1"><div class="formula">Standard error = σ / √n</div></div>
+<div class="card"><h3>Sampling distribution of the mean</h3><div class="result">Mean of sample means<b id="cmean">—</b></div><div class="result">Standard error<b id="se">—</b></div><div class="result">Variance of sample mean<b id="cvar">—</b></div><canvas id="cltChart" width="850" height="280"></canvas><div class="note" id="cmsg"></div></div></div></section>
+</main>
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');updateAll()}
+function erf(x){let s=x<0?-1:1;x=Math.abs(x);let t=1/(1+.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))}
+function cdf(z){return .5*(1+erf(z/Math.sqrt(2)))}function pdf(z){return Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)}function pct(x){return (100*x).toFixed(2)+'%'}
+function plot(id,fn,xmin,xmax,ymax,shadeEnd){let c=document.getElementById(id),ctx=c.getContext('2d'),w=c.width,h=c.height,L=48,R=12,T=12,B=30;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#e6eaf2';for(let i=0;i<5;i++){let y=T+(h-T-B)*i/4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke()}let X=x=>L+(x-xmin)/(xmax-xmin)*(w-L-R),Y=y=>h-B-y/ymax*(h-T-B);if(shadeEnd!==undefined){ctx.beginPath();ctx.moveTo(X(xmin),Y(0));for(let i=0;i<=200;i++){let x=xmin+(shadeEnd-xmin)*i/200;ctx.lineTo(X(x),Y(fn(x)))}ctx.lineTo(X(shadeEnd),Y(0));ctx.closePath();ctx.fillStyle='#e6a33c55';ctx.fill()}ctx.beginPath();for(let i=0;i<=250;i++){let x=xmin+(xmax-xmin)*i/250;i?ctx.lineTo(X(x),Y(fn(x))):ctx.moveTo(X(x),Y(fn(x)))}ctx.strokeStyle='#4357d5';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#65718a';ctx.font='12px Arial';ctx.fillText(xmin.toFixed(1),L,h-8);ctx.fillText(xmax.toFixed(1),w-R-28,h-8)}
+function updateNormal(){let m=+mu.value,s=+sig.value,a=+lo.value,b=+hi.value;if(!(s>0&&a<b))return;let l=cdf((a-m)/s),u=cdf((b-m)/s),v=u-l;inside.textContent=pct(v);defect.textContent=pct(1-v);below.textContent=pct(l);above.textContent=pct(1-u);nmsg.textContent=`Approximately ${(v*100).toFixed(2)}% of shafts are expected to meet the specification. ${(100*(1-v)).toFixed(2)}% may fall outside the limits.`;let f=x=>pdf((x-m)/s)/s;plot('normalChart',f,m-4*s,m+4*s,1/(s*Math.sqrt(2*Math.PI))*1.15)}
+function updateExp(){let l=+lambda.value,t=+time.value;if(!(l>0&&t>=0))return;let r=l/60,mean=1/r,p=1-Math.exp(-r*t);emean.textContent=mean.toFixed(2)+' seconds';eless.textContent=pct(p);emore.textContent=pct(1-p);emsg.textContent=`At ${l} requests per minute, the mean time between requests is ${mean.toFixed(2)} seconds. The chance of a request arriving within ${t} seconds is ${pct(p)}.`;plot('expChart',x=>r*Math.exp(-r*x),0,Math.max(15/r,t*1.5,1),r*1.1,t)}
+function updateCLT(){let m=+cmu.value,s=+csig.value,k=+n.value;if(!(s>0&&k>=1&&k<=500&&Number.isInteger(k)))return;let e=s/Math.sqrt(k);cmean.textContent=m.toFixed(2)+' min';se.textContent=e.toFixed(3)+' min';cvar.textContent=(e*e).toFixed(3)+' min²';cmsg.textContent=`For samples of ${k} orders, the average is centered at ${m} minutes. The standard error is ${e.toFixed(2)} minutes. Increasing n makes the sampling distribution narrower.`;plot('cltChart',x=>pdf((x-m)/e)/e,m-4*e,m+4*e,1/(e*Math.sqrt(2*Math.PI))*1.15)}
+function updateAll(){updateNormal();updateExp();updateCLT()}document.querySelectorAll('input').forEach(x=>x.addEventListener('input',updateAll));updateAll();
+</script></body></html>
